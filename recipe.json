@@ -1,0 +1,111 @@
+{
+  "id": "apick-corp-finance-report",
+  "bin": "corp-finance-report",
+  "title": "기업 재무 요약 리포트",
+  "description": "법인등록번호로 매출·영업이익·순이익·자산·부채·자본을 뽑아 부채비율과 영업이익률까지 계산합니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "법인등록번호",
+    "alias": [
+      "crno"
+    ],
+    "normalize": "crno13"
+  },
+  "options": [
+    {
+      "name": "year",
+      "help": "사업연도(YYYY)"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/corp_finance",
+      "params": {
+        "crno": "{input}",
+        "bizYear": "{opt.year}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "구분",
+      "path": [
+        "scopeName"
+      ]
+    },
+    {
+      "name": "사업연도",
+      "path": [
+        "bizYear"
+      ]
+    },
+    {
+      "name": "매출",
+      "path": [
+        "revenue"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "영업이익",
+      "path": [
+        "operatingProfit"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "순이익",
+      "path": [
+        "netIncome"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "자산",
+      "path": [
+        "totalAssets"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "부채",
+      "path": [
+        "totalLiabilities"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "자본",
+      "path": [
+        "totalEquity"
+      ],
+      "fmt": "won"
+    }
+  ],
+  "rows": {
+    "path": [
+      "summary"
+    ]
+  },
+  "flags": [
+    {
+      "label": "순손실",
+      "when": [
+        {
+          "col": "순이익",
+          "op": "lt",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "sum",
+      "col": "매출",
+      "title": "매출 합계"
+    }
+  ]
+}

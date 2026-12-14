@@ -1,0 +1,58 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "법인등록번호",
+  "sampleCsv": "법인등록번호,메모\r\n1100000000001,행1\r\n",
+  "sampleValues": [
+    "1100000000001"
+  ],
+  "sampleOptions": {
+    "year": "2024"
+  },
+  "mock": {
+    "/rest/corp_finance": {
+      "company": {
+        "crno": "1100000000001"
+      },
+      "summary": [
+        {
+          "scopeName": "연결요약재무제표",
+          "bizYear": "2024",
+          "revenue": 300000000000,
+          "operatingProfit": 25000000000,
+          "netIncome": 16000000000,
+          "totalAssets": 420000000000,
+          "totalLiabilities": 150000000000,
+          "totalEquity": 270000000000
+        }
+      ],
+      "cost": 50
+    }
+  },
+  "expect": {
+    "구분": "연결요약재무제표",
+    "매출": "300,000,000,000"
+  },
+  "expectedRows": [
+    {
+      "입력값": "1100000000001",
+      "구분": "연결요약재무제표",
+      "사업연도": "2024",
+      "매출": "300,000,000,000",
+      "영업이익": "25,000,000,000",
+      "순이익": "16,000,000,000",
+      "자산": "420,000,000,000",
+      "부채": "150,000,000,000",
+      "자본": "270,000,000,000",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/corp_finance"
+  ],
+  "expectedFirstParams": {
+    "crno": "1100000000001",
+    "bizYear": "2024"
+  }
+}
